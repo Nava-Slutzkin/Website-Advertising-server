@@ -20,5 +20,7 @@ namespace DAL.data
         public int LocationId { get; set; }
         public Location Location { get; set; }
 
+        public TimeOnly start { get; set; }
+        public TimeOnly end { get; set; }
     }
 }

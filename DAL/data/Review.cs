@@ -18,7 +18,5 @@ namespace DAL.data
         public int UserId { get; set; }
         public User User { get; set; }
 
-        public int BusinessOwnerId { get; set; }
-        public User BusinessOwner { get; set; }
     }
 }

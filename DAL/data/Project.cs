@@ -11,6 +11,8 @@ namespace DAL.data
         public int Id { get; set; }
         public string Name { get; set; }
 
-        public List<ProjectCategory> ProjectCategories { get; set; }
+        public List<BusinessCategory> Categories { get; set; }
+
+
     }
 }
