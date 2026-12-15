@@ -22,7 +22,7 @@ namespace DAL.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("DAL.Business", b =>
+            modelBuilder.Entity("DAL.data.Business", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -33,30 +33,45 @@ namespace DAL.Migrations
                     b.Property<int>("CategoryId")
                         .HasColumnType("int");
 
+                    b.Property<string>("City")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Images")
+                    b.Property<bool>("IsVerified")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("ManagerId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<decimal>("Price")
+                    b.Property<decimal>("PriceEnd")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<string>("Video")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<decimal>("PriceStart")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("YearsOfExperience")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.HasIndex("CategoryId");
 
+                    b.HasIndex("ManagerId");
+
                     b.ToTable("Businesses");
                 });
 
-            modelBuilder.Entity("DAL.BusinessCategory", b =>
+            modelBuilder.Entity("DAL.data.BusinessCategory", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -73,7 +88,7 @@ namespace DAL.Migrations
                     b.ToTable("BusinessCategories");
                 });
 
-            modelBuilder.Entity("DAL.Link", b =>
+            modelBuilder.Entity("DAL.data.Files", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -84,18 +99,21 @@ namespace DAL.Migrations
                     b.Property<int>("BusinessId")
                         .HasColumnType("int");
 
-                    b.Property<string>("Url")
+                    b.Property<string>("FilePath")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.HasIndex("BusinessId");
 
-                    b.ToTable("Links");
+                    b.ToTable("Files");
                 });
 
-            modelBuilder.Entity("DAL.Location", b =>
+            modelBuilder.Entity("DAL.data.Location", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -123,7 +141,7 @@ namespace DAL.Migrations
                     b.ToTable("Locations");
                 });
 
-            modelBuilder.Entity("DAL.Project", b =>
+            modelBuilder.Entity("DAL.data.Project", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -140,30 +158,22 @@ namespace DAL.Migrations
                     b.ToTable("Projects");
                 });
 
-            modelBuilder.Entity("DAL.ProjectCategory", b =>
+            modelBuilder.Entity("DAL.data.ProjectCategory", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("CategoryId")
-                        .HasColumnType("int");
-
                     b.Property<int>("ProjectId")
                         .HasColumnType("int");
 
-                    b.HasKey("Id");
+                    b.Property<int>("BusinessCategoryId")
+                        .HasColumnType("int");
 
-                    b.HasIndex("CategoryId");
+                    b.HasKey("ProjectId", "BusinessCategoryId");
 
-                    b.HasIndex("ProjectId");
+                    b.HasIndex("BusinessCategoryId");
 
                     b.ToTable("ProjectCategories");
                 });
 
-            modelBuilder.Entity("DAL.Review", b =>
+            modelBuilder.Entity("DAL.data.Review", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -198,7 +208,7 @@ namespace DAL.Migrations
                     b.ToTable("Reviews");
                 });
 
-            modelBuilder.Entity("DAL.ServiceOrder", b =>
+            modelBuilder.Entity("DAL.data.ServiceOrder", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -212,8 +222,26 @@ namespace DAL.Migrations
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("LocationId")
+                    b.Property<TimeOnly>("End")
+                        .HasColumnType("time");
+
+                    b.Property<string>("EventType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("LocationId")
                         .HasColumnType("int");
+
+                    b.Property<string>("Notes")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<TimeOnly>("Start")
+                        .HasColumnType("time");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("UserId")
                         .HasColumnType("int");
@@ -229,7 +257,7 @@ namespace DAL.Migrations
                     b.ToTable("ServiceOrders");
                 });
 
-            modelBuilder.Entity("DAL.User", b =>
+            modelBuilder.Entity("DAL.data.User", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -243,13 +271,13 @@ namespace DAL.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Password")
+                    b.Property<string>("PasswordHash")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -257,30 +285,40 @@ namespace DAL.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Role")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<bool>("Role")
+                        .HasColumnType("bit");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
 
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("DAL.Business", b =>
+            modelBuilder.Entity("DAL.data.Business", b =>
                 {
-                    b.HasOne("DAL.BusinessCategory", "Category")
+                    b.HasOne("DAL.data.BusinessCategory", "Category")
                         .WithMany("Businesses")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("DAL.data.User", "Manager")
+                        .WithMany("Businesses")
+                        .HasForeignKey("ManagerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.Navigation("Category");
+
+                    b.Navigation("Manager");
                 });
 
-            modelBuilder.Entity("DAL.Link", b =>
+            modelBuilder.Entity("DAL.data.Files", b =>
                 {
-                    b.HasOne("DAL.Business", "Business")
-                        .WithMany("Links")
+                    b.HasOne("DAL.data.Business", "Business")
+                        .WithMany("Files")
                         .HasForeignKey("BusinessId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -288,40 +326,40 @@ namespace DAL.Migrations
                     b.Navigation("Business");
                 });
 
-            modelBuilder.Entity("DAL.ProjectCategory", b =>
+            modelBuilder.Entity("DAL.data.ProjectCategory", b =>
                 {
-                    b.HasOne("DAL.BusinessCategory", "Category")
+                    b.HasOne("DAL.data.BusinessCategory", "BusinessCategory")
                         .WithMany("ProjectCategories")
-                        .HasForeignKey("CategoryId")
+                        .HasForeignKey("BusinessCategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("DAL.Project", "Project")
+                    b.HasOne("DAL.data.Project", "Project")
                         .WithMany("ProjectCategories")
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Category");
+                    b.Navigation("BusinessCategory");
 
                     b.Navigation("Project");
                 });
 
-            modelBuilder.Entity("DAL.Review", b =>
+            modelBuilder.Entity("DAL.data.Review", b =>
                 {
-                    b.HasOne("DAL.Business", "Business")
+                    b.HasOne("DAL.data.Business", "Business")
                         .WithMany("Reviews")
                         .HasForeignKey("BusinessId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("DAL.User", "BusinessOwner")
+                    b.HasOne("DAL.data.User", "BusinessOwner")
                         .WithMany("ReceivedReviews")
                         .HasForeignKey("BusinessOwnerId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DAL.User", "User")
+                    b.HasOne("DAL.data.User", "User")
                         .WithMany("Reviews")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -334,24 +372,22 @@ namespace DAL.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("DAL.ServiceOrder", b =>
+            modelBuilder.Entity("DAL.data.ServiceOrder", b =>
                 {
-                    b.HasOne("DAL.Business", "Business")
+                    b.HasOne("DAL.data.Business", "Business")
                         .WithMany("ServiceOrders")
                         .HasForeignKey("BusinessId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("DAL.Location", "Location")
-                        .WithMany("ServiceOrders")
-                        .HasForeignKey("LocationId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.HasOne("DAL.data.Location", "Location")
+                        .WithMany()
+                        .HasForeignKey("LocationId");
 
-                    b.HasOne("DAL.User", "User")
+                    b.HasOne("DAL.data.User", "User")
                         .WithMany("ServiceOrders")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Business");
@@ -361,34 +397,31 @@ namespace DAL.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("DAL.Business", b =>
+            modelBuilder.Entity("DAL.data.Business", b =>
                 {
-                    b.Navigation("Links");
+                    b.Navigation("Files");
 
                     b.Navigation("Reviews");
 
                     b.Navigation("ServiceOrders");
                 });
 
-            modelBuilder.Entity("DAL.BusinessCategory", b =>
+            modelBuilder.Entity("DAL.data.BusinessCategory", b =>
                 {
                     b.Navigation("Businesses");
 
                     b.Navigation("ProjectCategories");
                 });
 
-            modelBuilder.Entity("DAL.Location", b =>
-                {
-                    b.Navigation("ServiceOrders");
-                });
-
-            modelBuilder.Entity("DAL.Project", b =>
+            modelBuilder.Entity("DAL.data.Project", b =>
                 {
                     b.Navigation("ProjectCategories");
                 });
 
-            modelBuilder.Entity("DAL.User", b =>
+            modelBuilder.Entity("DAL.data.User", b =>
                 {
+                    b.Navigation("Businesses");
+
                     b.Navigation("ReceivedReviews");
 
                     b.Navigation("Reviews");

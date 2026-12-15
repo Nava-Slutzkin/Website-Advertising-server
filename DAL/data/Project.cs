@@ -1,18 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace DAL.data
+﻿namespace DAL.data
 {
     public class Project
     {
         public int Id { get; set; }
-        public string Name { get; set; }
+        public string Name { get; set; } = "";
 
-        public List<BusinessCategory> Categories { get; set; }
-
-
+        public List<ProjectCategory> ProjectCategories { get; set; } = new();
     }
 }
