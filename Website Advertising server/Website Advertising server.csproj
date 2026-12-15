@@ -20,7 +20,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\..\..\..\..\source\repos\Website-Advertising-server\DAL\DAL.csproj" />
+	  <ProjectReference Include="..\DAL\DAL.csproj" />
 	</ItemGroup>
 
 </Project>
