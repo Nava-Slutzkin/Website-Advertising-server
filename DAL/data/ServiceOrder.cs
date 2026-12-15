@@ -4,13 +4,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DAL
+namespace DAL.data
 {
-    public class Review
+    public class ServiceOrder
     {
         public int Id { get; set; }
-        public int Stars { get; set; }
-        public string Text { get; set; }
+        public DateTime Date { get; set; }
 
         public int BusinessId { get; set; }
         public Business Business { get; set; }
@@ -18,7 +17,10 @@ namespace DAL
         public int UserId { get; set; }
         public User User { get; set; }
 
-        public int BusinessOwnerId { get; set; }
-        public User BusinessOwner { get; set; }
+        public int LocationId { get; set; }
+        public Location Location { get; set; }
+
+        public TimeOnly start { get; set; }
+        public TimeOnly end { get; set; }
     }
 }

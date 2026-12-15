@@ -11,6 +11,13 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+//=====SQL Server Database Context=====
+builder.Services.AddDbContext<AdvertisingContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+//=====DAL Services=====
+
+
 var app = builder.Build();
 
 builder.Services.AddDbContext<AdvertisingContext>(options =>

@@ -4,14 +4,19 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DAL
+namespace DAL.data
 {
-    public class Link
+    public class Review
     {
         public int Id { get; set; }
-        public string Url { get; set; }
+        public int Stars { get; set; }
+        public string Text { get; set; }
 
         public int BusinessId { get; set; }
         public Business Business { get; set; }
+
+        public int UserId { get; set; }
+        public User User { get; set; }
+
     }
 }
