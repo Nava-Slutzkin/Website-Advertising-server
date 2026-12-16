@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="DAL/DAL.csproj" />
+  <Project Path="DTO/DTO.csproj" Id="67838537-1c80-409a-b1ef-ab3b81bfc368" />
   <Project Path="Website Advertising server/Website Advertising server.csproj" />
 </Solution>
