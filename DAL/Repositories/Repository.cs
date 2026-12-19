@@ -33,9 +33,21 @@ namespace DAL.Repositories
 
         public virtual async Task<T?> UpdateAsync(T item)
         {
-            _set.Update(item);
+            var primaryKey = _context.Model.FindEntityType(typeof(T))?.FindPrimaryKey();
+            if (primaryKey is null || primaryKey.Properties.Count != 1)
+                return null;
+
+            var keyValue = _context.Entry(item).Property(primaryKey.Properties[0].Name).CurrentValue;
+            if (keyValue is null)
+                return null;
+
+            var existingItem = await _set.FindAsync(keyValue);
+            if (existingItem is null)
+                return null;
+
+            _context.Entry(existingItem).CurrentValues.SetValues(item);
             await _context.SaveChangesAsync();
-            return item;
+            return existingItem;
         }
 
         public virtual async Task<bool> DeleteAsync(int id)

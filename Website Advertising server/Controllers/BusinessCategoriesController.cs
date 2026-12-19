@@ -1,12 +1,12 @@
 using BLL.Services;
-using DAL.data;
+using DTO;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Website_Advertising_server.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public sealed class BusinessCategoriesController : CrudControllerBase<BusinessCategory>
+public sealed class BusinessCategoriesController : CrudControllerBase<BusinessCategoryDTO, BusinessCategoryDTO>
 {
     private readonly IBusinessCategoryService _service;
 
@@ -17,7 +17,7 @@ public sealed class BusinessCategoriesController : CrudControllerBase<BusinessCa
     }
 
     [HttpGet("by-name")]
-    public async Task<ActionResult<BusinessCategory>> GetByNameAsync([FromQuery] string name)
+    public async Task<ActionResult<BusinessCategoryDTO>> GetByNameAsync([FromQuery] string name)
     {
         var category = await _service.GetByNameAsync(name);
         if (category is null)

@@ -1,13 +1,16 @@
+using AutoMapper;
 using DAL.data;
 using DAL.Repositories;
+using DTO;
 
 namespace BLL.Services;
 
-public sealed class LocationService : ServiceBase<Location>, ILocationService
+public sealed class LocationService : ServiceBase<Location, LocationDTO, LocationDTO>, ILocationService
 {
     private readonly ILocationRepository _repository;
 
-    public LocationService(ILocationRepository repository) : base(repository) => _repository = repository;
+    public LocationService(ILocationRepository repository, IMapper mapper) : base(repository, mapper) => _repository = repository;
 
-    public Task<List<Location>> GetByCityAsync(string city) => _repository.GetByCityAsync(city);
+    public async Task<List<LocationDTO>> GetByCityAsync(string city) =>
+        Mapper.Map<List<LocationDTO>>(await _repository.GetByCityAsync(city));
 }

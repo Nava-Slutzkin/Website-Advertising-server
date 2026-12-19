@@ -1,8 +1,8 @@
-using DAL.data;
+using DTO;
 
 namespace BLL.Services;
 
-public interface IFilesService : IService<Files>
+public interface IFilesService : IService<FileDTO, FileDTO>
 {
-    Task<List<Files>> GetByBusinessAsync(int businessId);
+    Task<List<FileDTO>> GetByBusinessAsync(int businessId);
 }

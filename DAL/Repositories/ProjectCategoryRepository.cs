@@ -3,24 +3,44 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DAL.Repositories;
 
-public sealed class ProjectCategoryRepository : Repository<ProjectCategory>, IProjectCategoryRepository
+public sealed class ProjectCategoryRepository : IProjectCategoryRepository
 {
-    public ProjectCategoryRepository(AdvertisingContext context) : base(context) { }
+    private readonly AdvertisingContext _context;
+    private readonly DbSet<ProjectCategory> _set;
 
-    public override async Task<ProjectCategory?> GetByIdAsync(int id)
+    public ProjectCategoryRepository(AdvertisingContext context)
     {
-        return await _set
-            .Include(pc => pc.Project)
-            .Include(pc => pc.BusinessCategory)
-            .FirstOrDefaultAsync(pc => pc.ProjectId == id);
+        _context = context;
+        _set = context.Set<ProjectCategory>();
+    }
+
+    public async Task<List<ProjectCategory>> GetAllAsync()
+    {
+        return await _set.ToListAsync();
     }
 
     public async Task<ProjectCategory?> GetAsync(int projectId, int businessCategoryId)
     {
         return await _set
-            .Include(pc => pc.Project)
-            .Include(pc => pc.BusinessCategory)
             .FirstOrDefaultAsync(pc => pc.ProjectId == projectId && pc.BusinessCategoryId == businessCategoryId);
+    }
+
+    public async Task<ProjectCategory> AddAsync(ProjectCategory item)
+    {
+        await _set.AddAsync(item);
+        await _context.SaveChangesAsync();
+        return item;
+    }
+
+    public async Task<ProjectCategory?> UpdateAsync(ProjectCategory item)
+    {
+        var existingItem = await GetAsync(item.ProjectId, item.BusinessCategoryId);
+        if (existingItem is null)
+            return null;
+
+        _context.Entry(existingItem).CurrentValues.SetValues(item);
+        await _context.SaveChangesAsync();
+        return existingItem;
     }
 
     public async Task<bool> DeleteAsync(int projectId, int businessCategoryId)

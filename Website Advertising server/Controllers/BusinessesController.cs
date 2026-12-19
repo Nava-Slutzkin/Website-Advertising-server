@@ -1,12 +1,12 @@
 using BLL.Services;
-using DAL.data;
+using DTO;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Website_Advertising_server.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public sealed class BusinessesController : CrudControllerBase<Business>
+public sealed class BusinessesController : CrudControllerBase<BusinessDTO, BusinessDTO>
 {
     private readonly IBusinessService _service;
 
@@ -16,13 +16,13 @@ public sealed class BusinessesController : CrudControllerBase<Business>
     }
 
     [HttpGet("by-category/{categoryId:int}")]
-    public async Task<ActionResult<List<Business>>> GetByCategoryAsync(int categoryId)
+    public async Task<ActionResult<List<BusinessDTO>>> GetByCategoryAsync(int categoryId)
     {
         return Ok(await _service.GetByCategoryAsync(categoryId));
     }
 
     [HttpGet("by-city")]
-    public async Task<ActionResult<List<Business>>> GetByCityAsync([FromQuery] string city)
+    public async Task<ActionResult<List<BusinessDTO>>> GetByCityAsync([FromQuery] string city)
     {
         return Ok(await _service.GetByCityAsync(city));
     }

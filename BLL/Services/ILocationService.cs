@@ -1,8 +1,8 @@
-using DAL.data;
+using DTO;
 
 namespace BLL.Services;
 
-public interface ILocationService : IService<Location>
+public interface ILocationService : IService<LocationDTO, LocationDTO>
 {
-    Task<List<Location>> GetByCityAsync(string city);
+    Task<List<LocationDTO>> GetByCityAsync(string city);
 }

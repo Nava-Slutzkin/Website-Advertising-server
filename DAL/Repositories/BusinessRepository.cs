@@ -29,6 +29,7 @@ namespace DAL.Repositories
         {
             return await _set
                 .Include(b => b.Category)
+                .Include(b => b.Files)
                 .Where(b => b.CategoryId == categoryId)
                 .ToListAsync();
         }
@@ -37,6 +38,7 @@ namespace DAL.Repositories
         {
             return await _set
                 .Include(b => b.Category)
+                .Include(b => b.Files)
                 .Where(b => b.City == city)
                 .ToListAsync();
         }

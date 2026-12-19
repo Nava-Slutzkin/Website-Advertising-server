@@ -1,8 +1,8 @@
-using DAL.data;
+using DTO;
 
 namespace BLL.Services;
 
-public interface IBusinessCategoryService : IService<BusinessCategory>
+public interface IBusinessCategoryService : IService<BusinessCategoryDTO, BusinessCategoryDTO>
 {
-    Task<BusinessCategory?> GetByNameAsync(string name);
+    Task<BusinessCategoryDTO?> GetByNameAsync(string name);
 }

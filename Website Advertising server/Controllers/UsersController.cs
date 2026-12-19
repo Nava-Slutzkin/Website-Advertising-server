@@ -1,12 +1,12 @@
 using BLL.Services;
-using DAL.data;
+using DTO;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Website_Advertising_server.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public sealed class UsersController : CrudControllerBase<User>
+public sealed class UsersController : CrudControllerBase<UserDTO, UserWriteDTO>
 {
     private readonly IUserService _service;
 
@@ -16,25 +16,12 @@ public sealed class UsersController : CrudControllerBase<User>
     }
 
     [HttpGet("by-email")]
-    public async Task<ActionResult<User>> GetByEmailAsync([FromQuery] string email)
+    public async Task<ActionResult<UserDTO>> GetByEmailAsync([FromQuery] string email)
     {
         var user = await _service.GetByEmailAsync(email);
         if (user is null)
             return NotFound();
 
-        return Ok(PrepareResponse(user));
-    }
-
-    protected override User PrepareResponse(User user)
-    {
-        return new User
-        {
-            Id = user.Id,
-            Email = user.Email,
-            Name = user.Name,
-            Address = user.Address,
-            PhoneNumber = user.PhoneNumber,
-            Role = user.Role
-        };
+        return Ok(user);
     }
 }

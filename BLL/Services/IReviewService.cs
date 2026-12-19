@@ -1,9 +1,9 @@
-using DAL.data;
+using DTO;
 
 namespace BLL.Services;
 
-public interface IReviewService : IService<Review>
+public interface IReviewService : IService<ReviewDTO, ReviewDTO>
 {
-    Task<List<Review>> GetByBusinessAsync(int businessId);
-    Task<List<Review>> GetByUserAsync(int userId);
+    Task<List<ReviewDTO>> GetByBusinessAsync(int businessId);
+    Task<List<ReviewDTO>> GetByUserAsync(int userId);
 }

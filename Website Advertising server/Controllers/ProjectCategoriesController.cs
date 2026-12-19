@@ -1,5 +1,5 @@
 using BLL.Services;
-using DAL.data;
+using DTO;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Website_Advertising_server.Controllers;
@@ -16,25 +16,25 @@ public sealed class ProjectCategoriesController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<List<ProjectCategory>>> GetAllAsync()
+    public async Task<ActionResult<List<ProjectCategoryDTO>>> GetAllAsync()
     {
         return Ok(await _service.GetAllAsync());
     }
 
     [HttpGet("{projectId:int}/{businessCategoryId:int}")]
-    public async Task<ActionResult<ProjectCategory>> GetByIdAsync(int projectId, int businessCategoryId)
+    public async Task<ActionResult<ProjectCategoryDTO>> GetByIdAsync(int projectId, int businessCategoryId)
     {
-        var projectCategory = await _service.GetAsync(projectId, businessCategoryId);
-        if (projectCategory is null)
+        var projectCategoryDto = await _service.GetAsync(projectId, businessCategoryId);
+        if (projectCategoryDto is null)
             return NotFound();
 
-        return Ok(projectCategory);
+        return Ok(projectCategoryDto);
     }
 
     [HttpPost]
-    public async Task<ActionResult<ProjectCategory>> PostAsync([FromBody] ProjectCategory projectCategory)
+    public async Task<ActionResult<ProjectCategoryDTO>> PostAsync([FromBody] ProjectCategoryDTO projectCategoryDto)
     {
-        var createdProjectCategory = await _service.AddAsync(projectCategory);
+        var createdProjectCategory = await _service.AddAsync(projectCategoryDto);
         return CreatedAtAction(
             nameof(GetByIdAsync),
             new

@@ -1,6 +1,7 @@
 using DAL.data;
 using DAL.Repositories;
 using BLL.Services;
+using BLL.Mapping;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json.Serialization;
 
@@ -9,6 +10,8 @@ var builder = WebApplication.CreateBuilder(args);
 //=====SQL Server Database Context=====
 builder.Services.AddDbContext<AdvertisingContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddAutoMapper(typeof(MappingProfile));
 
 //=====DAL Services=====
 builder.Services.AddScoped<IBusinessRepository, BusinessRepository>();

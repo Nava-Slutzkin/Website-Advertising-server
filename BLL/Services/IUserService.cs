@@ -1,8 +1,8 @@
-using DAL.data;
+using DTO;
 
 namespace BLL.Services;
 
-public interface IUserService : IService<User>
+public interface IUserService : IService<UserDTO, UserWriteDTO>
 {
-    Task<User?> GetByEmailAsync(string email);
+    Task<UserDTO?> GetByEmailAsync(string email);
 }

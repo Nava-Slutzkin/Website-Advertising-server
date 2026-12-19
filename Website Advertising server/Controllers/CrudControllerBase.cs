@@ -3,43 +3,42 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Website_Advertising_server.Controllers;
 
-public abstract class CrudControllerBase<TEntity> : ControllerBase where TEntity : class
+public abstract class CrudControllerBase<TDto, TWriteDto> : ControllerBase
+    where TDto : class
+    where TWriteDto : class
 {
-    private readonly IService<TEntity> _service;
-    private readonly Func<TEntity, int> _idSelector;
+    private readonly IService<TDto, TWriteDto> _service;
+    private readonly Func<TDto, int> _idSelector;
 
-    protected CrudControllerBase(IService<TEntity> service, Func<TEntity, int> idSelector)
+    protected CrudControllerBase(IService<TDto, TWriteDto> service, Func<TDto, int> idSelector)
     {
         _service = service;
         _idSelector = idSelector;
     }
 
     [HttpGet]
-    public virtual async Task<ActionResult<List<TEntity>>> GetAllAsync()
+    public virtual async Task<ActionResult<List<TDto>>> GetAllAsync()
     {
-        var entities = await _service.GetAllAsync();
-        return Ok(entities.Select(PrepareResponse).ToList());
+        return Ok(await _service.GetAllAsync());
     }
 
     [HttpGet("{id:int}")]
-    public virtual async Task<ActionResult<TEntity>> GetByIdAsync(int id)
+    public virtual async Task<ActionResult<TDto>> GetByIdAsync(int id)
     {
-        var entity = await _service.GetByIdAsync(id);
-        if (entity is null)
+        var dto = await _service.GetByIdAsync(id);
+        if (dto is null)
             return NotFound();
 
-        return Ok(PrepareResponse(entity));
+        return Ok(dto);
     }
 
     [HttpPost]
-    public virtual async Task<ActionResult<TEntity>> PostAsync([FromBody] TEntity entity)
+    public virtual async Task<ActionResult<TDto>> PostAsync([FromBody] TWriteDto dto)
     {
-        var createdEntity = await _service.AddAsync(entity);
+        var createdDto = await _service.AddAsync(dto);
         return CreatedAtAction(
             nameof(GetByIdAsync),
-            new { id = _idSelector(createdEntity) },
-            PrepareResponse(createdEntity));
+            new { id = _idSelector(createdDto) },
+            createdDto);
     }
-
-    protected virtual TEntity PrepareResponse(TEntity entity) => entity;
 }

@@ -1,9 +1,12 @@
-using DAL.data;
+using DTO;
 
 namespace BLL.Services;
 
-public interface IProjectCategoryService : IService<ProjectCategory>
+public interface IProjectCategoryService
 {
-    Task<ProjectCategory?> GetAsync(int projectId, int businessCategoryId);
+    Task<List<ProjectCategoryDTO>> GetAllAsync();
+    Task<ProjectCategoryDTO?> GetAsync(int projectId, int businessCategoryId);
+    Task<ProjectCategoryDTO> AddAsync(ProjectCategoryDTO dto);
+    Task<ProjectCategoryDTO?> UpdateAsync(ProjectCategoryDTO dto);
     Task<bool> DeleteAsync(int projectId, int businessCategoryId);
 }

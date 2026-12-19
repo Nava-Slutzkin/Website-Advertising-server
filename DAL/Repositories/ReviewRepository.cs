@@ -35,6 +35,7 @@ namespace DAL.Repositories
         {
             return await _set
                 .Include(r => r.Business)
+                .Include(r => r.User)
                 .Where(r => r.UserId == userId)
                 .ToListAsync();
         }

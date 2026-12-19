@@ -1,12 +1,12 @@
 namespace BLL.Services;
 
-public interface IService<TEntity> where TEntity : class
+public interface IService<TDto, TWriteDto>
+    where TDto : class
+    where TWriteDto : class
 {
-    Task<TEntity?> GetByIdAsync(int id);
-    Task<List<TEntity>> GetAllAsync();
-    Task<TEntity> AddAsync(TEntity entity);
-    Task<TEntity?> UpdateAsync(TEntity entity);
+    Task<TDto?> GetByIdAsync(int id);
+    Task<List<TDto>> GetAllAsync();
+    Task<TDto> AddAsync(TWriteDto dto);
+    Task<TDto?> UpdateAsync(TWriteDto dto);
     Task<bool> DeleteAsync(int id);
-    TDto ToDto<TDto>(TEntity entity) where TDto : new();
-    TEntity ToEntity<TDto>(TDto dto) where TDto : new();
 }

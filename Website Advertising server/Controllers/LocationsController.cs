@@ -1,12 +1,12 @@
 using BLL.Services;
-using DAL.data;
+using DTO;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Website_Advertising_server.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public sealed class LocationsController : CrudControllerBase<Location>
+public sealed class LocationsController : CrudControllerBase<LocationDTO, LocationDTO>
 {
     private readonly ILocationService _service;
 
@@ -16,7 +16,7 @@ public sealed class LocationsController : CrudControllerBase<Location>
     }
 
     [HttpGet("by-city")]
-    public async Task<ActionResult<List<Location>>> GetByCityAsync([FromQuery] string city)
+    public async Task<ActionResult<List<LocationDTO>>> GetByCityAsync([FromQuery] string city)
     {
         return Ok(await _service.GetByCityAsync(city));
     }

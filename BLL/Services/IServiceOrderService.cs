@@ -1,10 +1,10 @@
-using DAL.data;
+using DTO;
 
 namespace BLL.Services;
 
-public interface IServiceOrderService : IService<ServiceOrder>
+public interface IServiceOrderService : IService<ServiceOrderDTO, ServiceOrderDTO>
 {
-    Task<List<ServiceOrder>> GetByUserAsync(int userId);
-    Task<List<ServiceOrder>> GetByBusinessAsync(int businessId);
-    Task<List<ServiceOrder>> GetByStatusAsync(string status);
+    Task<List<ServiceOrderDTO>> GetByUserAsync(int userId);
+    Task<List<ServiceOrderDTO>> GetByBusinessAsync(int businessId);
+    Task<List<ServiceOrderDTO>> GetByStatusAsync(string status);
 }

@@ -1,12 +1,12 @@
 using BLL.Services;
-using DAL.data;
+using DTO;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Website_Advertising_server.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public sealed class FilesController : CrudControllerBase<Files>
+public sealed class FilesController : CrudControllerBase<FileDTO, FileDTO>
 {
     private readonly IFilesService _service;
 
@@ -16,7 +16,7 @@ public sealed class FilesController : CrudControllerBase<Files>
     }
 
     [HttpGet("by-business/{businessId:int}")]
-    public async Task<ActionResult<List<Files>>> GetByBusinessAsync(int businessId)
+    public async Task<ActionResult<List<FileDTO>>> GetByBusinessAsync(int businessId)
     {
         return Ok(await _service.GetByBusinessAsync(businessId));
     }
