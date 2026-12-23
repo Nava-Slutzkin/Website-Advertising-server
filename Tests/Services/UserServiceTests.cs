@@ -4,6 +4,7 @@ using BLL.Services;
 using DAL.data;
 using DAL.Repositories;
 using DTO;
+using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using Tests.Builders;
 
@@ -16,7 +17,7 @@ namespace Tests.Services
 
         public UserServiceTests()
         {
-            var mapper = new MapperConfiguration(cfg => cfg.AddProfile<MappingProfile>())
+            var mapper = new MapperConfiguration(cfg => cfg.AddProfile<MappingProfile>(), NullLoggerFactory.Instance)
                 .CreateMapper();
             _service = new UserService(_repositoryMock.Object, mapper);
         }

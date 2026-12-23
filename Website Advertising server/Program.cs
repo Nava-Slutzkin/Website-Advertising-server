@@ -3,15 +3,23 @@ using DAL.Repositories;
 using BLL.Services;
 using BLL.Mapping;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
 using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var configuredImagesFolder = builder.Configuration["ImagesFolder"];
+var imagesFolder = Path.GetFullPath(Path.Combine(
+    builder.Environment.ContentRootPath,
+    string.IsNullOrWhiteSpace(configuredImagesFolder) ? "../Images" : configuredImagesFolder));
+Directory.CreateDirectory(imagesFolder);
 
 //=====SQL Server Database Context=====
 builder.Services.AddDbContext<AdvertisingContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-builder.Services.AddAutoMapper(typeof(MappingProfile));
+builder.Services.AddAutoMapper(cfg => { }, typeof(MappingProfile));
+
 
 //=====DAL Services=====
 builder.Services.AddScoped<IBusinessRepository, BusinessRepository>();
@@ -34,6 +42,7 @@ builder.Services.AddScoped<IProjectCategoryService, ProjectCategoryService>();
 builder.Services.AddScoped<IReviewService, ReviewService>();
 builder.Services.AddScoped<IServiceOrderService, ServiceOrderService>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddSingleton<IImageService>(new ImageService(imagesFolder));
 
 
 builder.Services.AddControllers().AddJsonOptions(options =>
@@ -50,6 +59,11 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(imagesFolder),
+    RequestPath = "/images"
+});
 app.UseAuthorization();
 app.MapControllers();
 

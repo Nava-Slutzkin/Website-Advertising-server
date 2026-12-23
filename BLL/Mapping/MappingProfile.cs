@@ -14,6 +14,13 @@ namespace BLL.Mapping
                 .ForMember(d => d.Category, o => o.Ignore())
                 .ForMember(d => d.Manager, o => o.Ignore());
 
+            CreateMap<BusinessCreateDTO, Business>()
+                .ForMember(d => d.Category, o => o.Ignore())
+                .ForMember(d => d.Manager, o => o.Ignore())
+                .ForMember(d => d.Files, o => o.Ignore())
+                .ForMember(d => d.ServiceOrders, o => o.Ignore())
+                .ForMember(d => d.Reviews, o => o.Ignore());
+
             CreateMap<Files, FileDTO>()
                 .ForMember(d => d.Type, o => o.MapFrom(s => (int)s.Type));
 
