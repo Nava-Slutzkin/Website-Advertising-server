@@ -52,6 +52,12 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(imagesFolder),
+    RequestPath = "/images"
+});
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -59,11 +65,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseStaticFiles(new StaticFileOptions
-{
-    FileProvider = new PhysicalFileProvider(imagesFolder),
-    RequestPath = "/images"
-});
 app.UseAuthorization();
 app.MapControllers();
 
